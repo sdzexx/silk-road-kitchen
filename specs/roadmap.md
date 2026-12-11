@@ -8,9 +8,9 @@ have its own git branch. Before coding a phase, create
 messages in `docs/uml/UML class, sequence diagrams.jpg`.
 
 ## Phase 1 — App shell and navigation
-- [ ] Remove the Expo template example screens and keep the project startable.
-- [ ] Add the Home, Menu, and My Bookings tabs.
-- [ ] Check each tab opens its own screen on Android and iPhone layouts.
+- [x] Remove the Expo template example screens and keep the project startable.
+- [x] Add the Home, Menu, and My Bookings tabs.
+- [x] Check each tab opens its own screen on Android and iPhone layouts.
 
 ## Phase 2 — Home screen
 - [ ] Show Silk Road Kitchen, a bundled restaurant photo, and the stated
