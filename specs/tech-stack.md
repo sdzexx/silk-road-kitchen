@@ -19,7 +19,7 @@ Use TypeScript types that follow the classes and relationships in `docs/uml/UML 
 - **Booking**: `id`, `confirmationNumber`, `customerId`, `tableId`, `date`, `time`, `guests`, `status`, and optional `preOrderId`. Status values are `confirmed` or `cancelled`.
 - **Table**: `id`, `number`, `seats`. The table service checks that a table has enough seats and is not already reserved for the selected date and time.
 - **MenuItem** (the diagram's Menu class): `id`, `name`, `category`, `priceUzs`, `prepMinutes`, and `photo`. The photo points to a bundled local image asset.
-- **PreOrder**: `id`, `bookingId`, `items`, `kitchenStartTime`, and `totalUzs`. `totalUzs` is calculated from its items.
+- **PreOrder**: `id`, `bookingId`, `items`, `prepMinutes`, `kitchenStartTime`, and `totalUzs`. `prepMinutes` and `totalUzs` are calculated from its items; the suggested kitchen start time is based on the booking time and preparation duration.
 - **OrderItem**: `id`, `menuItemId`, and `quantity`. Its subtotal is the menu item's UZS price multiplied by quantity.
 
 Use the relationships shown in the diagram: one customer can make many bookings; a booking uses one table and can have zero or one pre-order; a pre-order contains one or more order items; each order item refers to one menu item. A table can be reserved by many bookings at different date and time slots. Keep menu and table inventory as bundled mock data. Save confirmed bookings, cancellation status, and any pre-orders in AsyncStorage on the same device.
