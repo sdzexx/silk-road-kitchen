@@ -65,10 +65,10 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Show a confirmation screen with the number and a button to My Bookings.
 
 ## Phase 10 — My Bookings
-- [ ] Load bookings saved on this device from AsyncStorage.
-- [ ] Show active and cancelled bookings with confirmation number, date, time,
+- [x] Load bookings saved on this device from AsyncStorage.
+- [x] Show active and cancelled bookings with confirmation number, date, time,
   party size, and pre-order details where present.
-- [ ] Check bookings remain visible after closing and reopening the app.
+- [x] Check bookings remain visible after closing and reopening the app.
 
 ## Phase 11 — Local kitchen handoff demo
 - [ ] Build a local handoff summary from the saved pre-order, with each dish,
