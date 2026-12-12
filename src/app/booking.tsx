@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
   Pressable,
@@ -79,11 +79,21 @@ function dateLabel(date: Date) {
 export default function BookingScreen() {
   const dates = makeUpcomingDates();
   const colors = Colors.light;
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [date, setDate] = useState<string | null>(null);
-  const [time, setTime] = useState<string | null>(null);
-  const [guests, setGuests] = useState<number | null>(2);
+  const params = useLocalSearchParams<{
+    name?: string;
+    phone?: string;
+    date?: string;
+    time?: string;
+    guests?: string;
+  }>();
+  const [name, setName] = useState(typeof params.name === 'string' ? params.name : '');
+  const [phone, setPhone] = useState(typeof params.phone === 'string' ? params.phone : '');
+  const [date, setDate] = useState<string | null>(typeof params.date === 'string' ? params.date : null);
+  const [time, setTime] = useState<string | null>(typeof params.time === 'string' ? params.time : null);
+  const initialGuests = Number(params.guests);
+  const [guests, setGuests] = useState<number | null>(
+    Number.isInteger(initialGuests) && initialGuests >= 1 && initialGuests <= 12 ? initialGuests : 2,
+  );
   const [errors, setErrors] = useState<FieldErrors>({});
 
   function updateError(field: keyof FieldErrors, message?: string) {
