@@ -1,5 +1,3 @@
-import { Redirect } from 'expo-router';
+import HomeScreen from './(tabs)/index';
 
-export default function IndexRoute() {
-  return <Redirect href="/(tabs)/index" />;
-}
+export default HomeScreen;
