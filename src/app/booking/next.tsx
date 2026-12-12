@@ -22,7 +22,7 @@ type BookingParams = {
   guests?: string;
 };
 
-type PreOrderChoice = 'add' | 'skip' | null;
+type PreOrderChoice = 'add' | 'skip';
 
 const PREORDER_CUTOFF_MS = 2 * 60 * 60 * 1000;
 
@@ -61,7 +61,6 @@ export default function BookingNextStepScreen() {
   );
   const [selectedAlternative, setSelectedAlternative] = useState<AvailableTable | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [preOrderChoice, setPreOrderChoice] = useState<PreOrderChoice>(null);
   const activeDate = selectedAlternative?.date ?? date;
   const activeTime = selectedAlternative?.time ?? time;
   const activeTable = selectedAlternative ?? requestedTable;
@@ -76,10 +75,25 @@ export default function BookingNextStepScreen() {
     const checkedAt = Date.now();
     setNow(checkedAt);
     if (choice === 'add' && bookingTimestamp(activeDate, activeTime) - checkedAt < PREORDER_CUTOFF_MS) {
-      setPreOrderChoice(null);
       return;
     }
-    setPreOrderChoice(choice);
+    const flowParams = {
+      name: params.name ?? '',
+      phone: params.phone ?? '',
+      date: activeDate,
+      time: activeTime,
+      guests: String(guests),
+      tableId: activeTable?.id ?? '',
+      tableNumber: String(activeTable?.number ?? ''),
+      tableSeats: String(activeTable?.seats ?? ''),
+      items: JSON.stringify([]),
+    };
+
+    if (choice === 'add') {
+      router.push({ pathname: '/booking/pre-order', params: flowParams });
+    } else {
+      router.push({ pathname: '/booking/review', params: flowParams });
+    }
   }
 
   function editBooking() {
@@ -146,11 +160,6 @@ export default function BookingNextStepScreen() {
                 style={({ pressed }) => [styles.button, styles.secondaryButton, pressed && styles.pressed]}>
                 <ThemedText style={styles.secondaryButtonText}>Skip pre-order</ThemedText>
               </Pressable>
-              {preOrderChoice ? (
-                <ThemedText accessibilityRole="alert" style={styles.selectedMessage}>
-                  {preOrderChoice === 'add' ? 'Pre-order selected.' : 'Table-only booking selected.'} Your booking draft is ready for the next step.
-                </ThemedText>
-              ) : null}
             </>
           ) : (
             <>
