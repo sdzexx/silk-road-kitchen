@@ -1,12 +1,12 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { loadSavedBookings, type SavedBookingContainer } from '@/data/bookings';
+import { cancelSavedBooking, loadSavedBookings, type SavedBooking, type SavedBookingContainer } from '@/data/bookings';
 import { menuItems } from '@/data/menu';
 import { formatSlotDate } from '@/data/tables';
 
@@ -20,6 +20,9 @@ export default function BookingsScreen() {
   const [saved, setSaved] = useState<SavedBookingContainer>(emptyBookings);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [bookingToCancel, setBookingToCancel] = useState<SavedBooking | null>(null);
+  const [cancelError, setCancelError] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -34,6 +37,32 @@ export default function BookingsScreen() {
     });
     return () => { active = false; };
   }, []));
+
+  async function confirmCancellation() {
+    if (!bookingToCancel || cancelling) return;
+
+    setCancelling(true);
+    setCancelError(false);
+    try {
+      const cancelled = await cancelSavedBooking(bookingToCancel.id);
+      if (!cancelled) {
+        const current = await loadSavedBookings();
+        setSaved(current);
+      } else {
+        setSaved((current) => ({
+          ...current,
+          bookings: current.bookings.map((booking) =>
+            booking.id === bookingToCancel.id ? { ...booking, status: 'cancelled' } : booking,
+          ),
+        }));
+      }
+      setBookingToCancel(null);
+    } catch {
+      setCancelError(true);
+    } finally {
+      setCancelling(false);
+    }
+  }
 
   const bookings = [...saved.bookings].sort((first, second) => {
     if (first.status !== second.status) return first.status === 'confirmed' ? -1 : 1;
@@ -97,11 +126,52 @@ export default function BookingsScreen() {
                     <SummaryRow label="Total" value={formatUzs(preOrder.totalUzs)} emphasized />
                   </View>
                 ) : null}
+                {booking.status === 'confirmed' ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => { setCancelError(false); setBookingToCancel(booking); }}
+                    style={({ pressed }) => [styles.cancelButton, pressed && styles.pressed]}>
+                    <ThemedText style={styles.cancelButtonText}>Cancel booking</ThemedText>
+                  </Pressable>
+                ) : null}
               </View>
             );
           }) : null}
         </ScrollView>
       </SafeAreaView>
+      <Modal
+        visible={bookingToCancel !== null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => { if (!cancelling) setBookingToCancel(null); }}>
+        <View style={styles.dialogBackdrop}>
+          <View accessibilityRole="alert" accessibilityViewIsModal style={styles.dialog}>
+            <ThemedText style={styles.dialogTitle}>Cancel this booking?</ThemedText>
+            <ThemedText style={styles.message}>
+              Booking {bookingToCancel?.confirmationNumber} will be marked cancelled. Its details and pre-order will remain saved.
+            </ThemedText>
+            {cancelError ? (
+              <ThemedText accessibilityRole="alert" style={styles.errorMessage}>
+                We could not save the cancellation. Your booking is still confirmed. Please try again.
+              </ThemedText>
+            ) : null}
+            <Pressable
+              accessibilityRole="button"
+              disabled={cancelling}
+              onPress={confirmCancellation}
+              style={({ pressed }) => [styles.primaryButton, cancelling && styles.disabledButton, pressed && styles.pressed]}>
+              <ThemedText style={styles.primaryButtonText}>{cancelling ? 'Saving…' : 'Confirm cancellation'}</ThemedText>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              disabled={cancelling}
+              onPress={() => setBookingToCancel(null)}
+              style={({ pressed }) => [styles.keepButton, pressed && styles.pressed]}>
+              <ThemedText style={styles.keepButtonText}>Keep booking</ThemedText>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </ThemedView>
   );
 }
@@ -143,4 +213,14 @@ const styles = StyleSheet.create({
   itemPrice: { fontSize: 15, lineHeight: 22, fontWeight: '600', color: '#60646C' },
   primaryButton: { minHeight: 56, borderRadius: 14, backgroundColor: '#7A3E1D', justifyContent: 'center', alignItems: 'center', paddingHorizontal: Spacing.three },
   primaryButtonText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
+  cancelButton: { minHeight: 52, borderWidth: 1, borderColor: '#8B3025', borderRadius: 12, justifyContent: 'center', alignItems: 'center', paddingHorizontal: Spacing.three },
+  cancelButtonText: { color: '#8B3025', fontSize: 17, fontWeight: '700' },
+  dialogBackdrop: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.four, backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+  dialog: { width: '100%', maxWidth: 440, padding: Spacing.four, borderRadius: 16, backgroundColor: '#FFFFFF', gap: Spacing.three },
+  dialogTitle: { color: '#202020', fontSize: 23, lineHeight: 30, fontWeight: '700' },
+  errorMessage: { fontSize: 16, lineHeight: 24, color: '#8B3025' },
+  keepButton: { minHeight: 52, borderWidth: 1, borderColor: '#7A3E1D', borderRadius: 12, justifyContent: 'center', alignItems: 'center', paddingHorizontal: Spacing.three },
+  keepButtonText: { color: '#7A3E1D', fontSize: 17, fontWeight: '700' },
+  disabledButton: { opacity: 0.65 },
+  pressed: { opacity: 0.75 },
 });

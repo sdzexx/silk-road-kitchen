@@ -61,3 +61,17 @@ export async function saveBookingRecord(record: {
   if (record.preOrder) saved.preOrders.push(record.preOrder);
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
 }
+
+export async function cancelSavedBooking(bookingId: string): Promise<boolean> {
+  if (!bookingId) return false;
+
+  const saved = await loadSavedBookings();
+  const booking = saved.bookings.find((item) => item.id === bookingId);
+  if (!booking || booking.status !== 'confirmed') return false;
+
+  saved.bookings = saved.bookings.map((item) =>
+    item.id === bookingId ? { ...item, status: 'cancelled' } : item,
+  );
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  return true;
+}

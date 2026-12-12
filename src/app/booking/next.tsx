@@ -6,12 +6,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { loadSavedBookings } from '@/data/bookings';
 import {
   findAlternativeSlots,
   findFreeTable,
   formatSlotDate,
   RESERVATIONS,
   type AvailableTable,
+  type Reservation,
 } from '@/data/tables';
 
 type BookingParams = {
@@ -53,12 +55,35 @@ export default function BookingNextStepScreen() {
   const time = typeof params.time === 'string' ? params.time : '';
   const guests = Number(params.guests);
   const validDraft = isValidDraft(params);
-  const requestedTable = validDraft ? findFreeTable(date, time, guests, undefined, RESERVATIONS) : null;
+  const [savedReservations, setSavedReservations] = useState<Reservation[] | null>(null);
+  const [availabilityError, setAvailabilityError] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadSavedBookings().then((saved) => {
+      if (!active) return;
+      setSavedReservations(saved.bookings.map((booking) => ({
+        date: booking.date,
+        time: booking.time,
+        tableId: booking.tableId,
+        status: booking.status,
+      })));
+    }).catch(() => {
+      if (active) setAvailabilityError(true);
+    });
+    return () => { active = false; };
+  }, []);
+  const reservations = useMemo(
+    () => savedReservations ? [...RESERVATIONS, ...savedReservations] : RESERVATIONS,
+    [savedReservations],
+  );
+  const requestedTable = validDraft && savedReservations
+    ? findFreeTable(date, time, guests, undefined, reservations)
+    : null;
   const alternatives = useMemo(
-    () => validDraft && !requestedTable
-      ? findAlternativeSlots({ date, time }, guests, RESERVATIONS)
+    () => validDraft && savedReservations && !requestedTable
+      ? findAlternativeSlots({ date, time }, guests, reservations)
       : [],
-    [date, guests, requestedTable, time, validDraft],
+    [date, guests, requestedTable, reservations, savedReservations, time, validDraft],
   );
   const [selectedAlternative, setSelectedAlternative] = useState<AvailableTable | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -124,6 +149,18 @@ export default function BookingNextStepScreen() {
             <>
               <ThemedText type="title" style={styles.title}>Booking details need attention</ThemedText>
               <ThemedText style={styles.message}>We could not read the booking details. Return to the form and enter them again.</ThemedText>
+            </>
+          ) : availabilityError ? (
+            <>
+              <ThemedText type="title" style={styles.title}>Could not check availability</ThemedText>
+              <ThemedText accessibilityRole="alert" style={styles.message}>
+                We could not load saved bookings, so we cannot confirm whether this table is free. Please return to your bookings and try again.
+              </ThemedText>
+            </>
+          ) : !savedReservations ? (
+            <>
+              <ThemedText type="title" style={styles.title}>Checking table availability</ThemedText>
+              <ThemedText style={styles.message}>We are checking your saved bookings and available tables.</ThemedText>
             </>
           ) : activeTable ? (
             <>
