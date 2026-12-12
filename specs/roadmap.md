@@ -19,10 +19,10 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Check each button opens the expected flow or tab.
 
 ## Phase 3 — Menu list
-- [ ] Add TypeScript mock menu data with stable IDs, categories, UZS prices,
+- [x] Add TypeScript mock menu data with stable IDs, categories, UZS prices,
   preparation minutes, and bundled photos.
-- [ ] Show menu items grouped by category with photos, names, and UZS prices.
-- [ ] Check the menu loads from local data without a network connection.
+- [x] Show menu items grouped by category with photos, names, and UZS prices.
+- [x] Check the menu loads from local data without a network connection.
 
 ## Phase 4 — Dish details
 - [ ] Open a dish details screen from a menu item.
