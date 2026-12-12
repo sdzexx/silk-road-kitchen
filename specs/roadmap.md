@@ -57,26 +57,26 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Allow the guest to continue with no pre-order.
 
 ## Phase 9 — Review and confirm
-- [ ] Show the date, time, party size, table, guest contact details, and any
+- [x] Show the date, time, party size, table, guest contact details, and any
   itemized pre-order for review.
-- [ ] Let the guest go back to correct booking details or quantities.
-- [ ] On confirmation, save the booking and optional pre-order locally with
+- [x] Let the guest go back to correct booking details or quantities.
+- [x] On confirmation, save the booking and optional pre-order locally with
   AsyncStorage and assign a confirmation number.
-- [ ] Show a confirmation screen with the number and a button to My Bookings.
+- [x] Show a confirmation screen with the number and a button to My Bookings.
 
-## Phase 10 — Local kitchen handoff demo
+## Phase 10 — My Bookings
+- [ ] Load bookings saved on this device from AsyncStorage.
+- [ ] Show active and cancelled bookings with confirmation number, date, time,
+  party size, and pre-order details where present.
+- [ ] Check bookings remain visible after closing and reopening the app.
+
+## Phase 11 — Local kitchen handoff demo
 - [ ] Build a local handoff summary from the saved pre-order, with each dish,
   quantity, and suggested kitchen start time.
 - [ ] Show the summary in the confirmation flow so the team can review the
   sequence diagram's kitchen handoff data.
 - [ ] Keep it local to the guest's device; do not present it as delivered to
   restaurant staff.
-
-## Phase 11 — My Bookings
-- [ ] Load bookings saved on this device from AsyncStorage.
-- [ ] Show active and cancelled bookings with confirmation number, date, time,
-  party size, and pre-order details where present.
-- [ ] Check bookings remain visible after closing and reopening the app.
 
 ## Phase 12 — Cancel a booking
 - [ ] Add a cancel action for an active booking and a clear cancellation
