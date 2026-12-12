@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { Redirect } from 'expo-router';
 
-export default function HomeScreen() {
-  return <PlaceholderScreen title="Home" />;
+export default function IndexRoute() {
+  return <Redirect href="/(tabs)/index" />;
 }
