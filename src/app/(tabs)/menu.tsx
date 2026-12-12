@@ -1,4 +1,5 @@
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -27,7 +28,14 @@ export default function MenuScreen() {
                   {category}
                 </ThemedText>
                 {items.map((item) => (
-                  <ThemedView key={item.id} type="backgroundElement" style={styles.menuItem}>
+                  <Pressable
+                    key={item.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={`View details for ${item.name}`}
+                    onPress={() =>
+                      router.push({ pathname: '/dish/[id]', params: { id: item.id } })
+                    }>
+                  <ThemedView type="backgroundElement" style={styles.menuItem}>
                     {item.photo.type === 'placeholder' ? (
                       <View
                         style={[
@@ -53,6 +61,7 @@ export default function MenuScreen() {
                       </ThemedText>
                     </View>
                   </ThemedView>
+                  </Pressable>
                 ))}
               </View>
             );
