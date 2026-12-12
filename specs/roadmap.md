@@ -44,11 +44,11 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
   booking does.
 
 ## Phase 7 — Booking draft and pre-order eligibility
-- [ ] Keep the selected booking details and table together as a draft while
+- [x] Keep the selected booking details and table together as a draft while
   the guest chooses whether to pre-order.
-- [ ] Allow a table booking at any selectable time, including times less than
+- [x] Allow a table booking at any selectable time, including times less than
   two hours away.
-- [ ] Disable pre-ordering and explain the two-hour cutoff when the booking is
+- [x] Disable pre-ordering and explain the two-hour cutoff when the booking is
   less than two hours away.
 
 ## Phase 8 — Pre-order items
