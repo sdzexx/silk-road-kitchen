@@ -25,9 +25,9 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Check the menu loads from local data without a network connection.
 
 ## Phase 4 — Dish details
-- [ ] Open a dish details screen from a menu item.
-- [ ] Show its photo, name, price in UZS, and preparation time.
-- [ ] Return to the menu without losing the selected tab.
+- [x] Open a dish details screen from a menu item.
+- [x] Show its photo, name, price in UZS, and preparation time.
+- [x] Return to the menu without losing the selected tab.
 
 ## Phase 5 — Booking details
 - [ ] Add a booking form for guest name, phone, date, time, and party size.
