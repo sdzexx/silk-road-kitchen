@@ -35,12 +35,12 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Check the guest can proceed only when the details are valid.
 
 ## Phase 6 — Table availability
-- [ ] Add TypeScript mock table data with IDs, table numbers, and seat counts.
-- [ ] Find a table that fits the party and is free for the requested date and
+- [x] Add TypeScript mock table data with IDs, table numbers, and seat counts.
+- [x] Find a table that fits the party and is free for the requested date and
   time, following the sequence diagram's `findFreeTable` and `isFree` steps.
-- [ ] If no table fits, show available alternative times and let the guest
+- [x] If no table fits, show available alternative times and let the guest
   choose one or return to edit the request.
-- [ ] Check that a cancelled booking does not block its table and a confirmed
+- [x] Check that a cancelled booking does not block its table and a confirmed
   booking does.
 
 ## Phase 7 — Booking draft and pre-order eligibility
