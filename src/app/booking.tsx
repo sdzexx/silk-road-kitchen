@@ -85,6 +85,7 @@ export default function BookingScreen() {
     date?: string;
     time?: string;
     guests?: string;
+    items?: string;
   }>();
   const [name, setName] = useState(typeof params.name === 'string' ? params.name : '');
   const [phone, setPhone] = useState(typeof params.phone === 'string' ? params.phone : '');
@@ -138,6 +139,7 @@ export default function BookingScreen() {
       date: draft.date,
       time: draft.time,
       guests: String(draft.guests),
+      items: typeof params.items === 'string' ? params.items : JSON.stringify([]),
     } });
   }
 

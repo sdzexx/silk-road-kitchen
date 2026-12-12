@@ -20,6 +20,7 @@ type BookingParams = {
   date?: string;
   time?: string;
   guests?: string;
+  items?: string;
 };
 
 type PreOrderChoice = 'add' | 'skip';
@@ -86,7 +87,7 @@ export default function BookingNextStepScreen() {
       tableId: activeTable?.id ?? '',
       tableNumber: String(activeTable?.number ?? ''),
       tableSeats: String(activeTable?.seats ?? ''),
-      items: JSON.stringify([]),
+      items: params.items ?? JSON.stringify([]),
     };
 
     if (choice === 'add') {
@@ -110,6 +111,7 @@ export default function BookingNextStepScreen() {
         date,
         time,
         guests: String(guests),
+        items: params.items ?? JSON.stringify([]),
       },
     });
   }
