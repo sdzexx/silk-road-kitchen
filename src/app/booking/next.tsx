@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -22,6 +22,10 @@ type BookingParams = {
   guests?: string;
 };
 
+type PreOrderChoice = 'add' | 'skip' | null;
+
+const PREORDER_CUTOFF_MS = 2 * 60 * 60 * 1000;
+
 function isValidDraft(params: BookingParams) {
   return Boolean(
     params.name?.trim() &&
@@ -34,6 +38,12 @@ function isValidDraft(params: BookingParams) {
 
 function dateTimeLabel(date: string, time: string) {
   return `${formatSlotDate(date)} at ${time}`;
+}
+
+function bookingTimestamp(date: string, time: string) {
+  const [year, month, day] = date.split('-').map(Number);
+  const [hours, minutes] = time.split(':').map(Number);
+  return new Date(year, month - 1, day, hours, minutes).getTime();
 }
 
 export default function BookingNextStepScreen() {
@@ -50,9 +60,27 @@ export default function BookingNextStepScreen() {
     [date, guests, requestedTable, time, validDraft],
   );
   const [selectedAlternative, setSelectedAlternative] = useState<AvailableTable | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const [preOrderChoice, setPreOrderChoice] = useState<PreOrderChoice>(null);
   const activeDate = selectedAlternative?.date ?? date;
   const activeTime = selectedAlternative?.time ?? time;
   const activeTable = selectedAlternative ?? requestedTable;
+  const preOrderEligible = validDraft && bookingTimestamp(activeDate, activeTime) - now >= PREORDER_CUTOFF_MS;
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(interval);
+  }, []);
+
+  function choosePreOrder(choice: Exclude<PreOrderChoice, null>) {
+    const checkedAt = Date.now();
+    setNow(checkedAt);
+    if (choice === 'add' && bookingTimestamp(activeDate, activeTime) - checkedAt < PREORDER_CUTOFF_MS) {
+      setPreOrderChoice(null);
+      return;
+    }
+    setPreOrderChoice(choice);
+  }
 
   function editBooking() {
     if (!validDraft) {
@@ -90,11 +118,39 @@ export default function BookingNextStepScreen() {
                 {dateTimeLabel(activeDate, activeTime)} is available for your party.
               </ThemedText>
               <View style={styles.summary}>
+                <SummaryRow label="Guest" value={params.name ?? ''} />
+                <SummaryRow label="Phone" value={params.phone ?? ''} />
                 <SummaryRow label="Date" value={formatSlotDate(activeDate)} />
                 <SummaryRow label="Time" value={activeTime} />
                 <SummaryRow label="Party size" value={`${guests} ${guests === 1 ? 'guest' : 'guests'}`} />
                 <SummaryRow label="Table" value={`Table ${activeTable.number}`} />
               </View>
+              {preOrderEligible ? (
+                <ThemedText style={styles.eligibilityMessage}>This booking is at least two hours away, so you can add a pre-order.</ThemedText>
+              ) : (
+                <ThemedText style={styles.cutoffMessage}>
+                  Pre-orders need at least two hours’ notice. You can still continue with a table-only booking.
+                </ThemedText>
+              )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !preOrderEligible }}
+                disabled={!preOrderEligible}
+                onPress={() => choosePreOrder('add')}
+                style={({ pressed }) => [styles.button, styles.primaryButton, !preOrderEligible && styles.disabledButton, pressed && preOrderEligible && styles.pressed]}>
+                <ThemedText style={styles.primaryButtonText}>Add pre-order</ThemedText>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => choosePreOrder('skip')}
+                style={({ pressed }) => [styles.button, styles.secondaryButton, pressed && styles.pressed]}>
+                <ThemedText style={styles.secondaryButtonText}>Skip pre-order</ThemedText>
+              </Pressable>
+              {preOrderChoice ? (
+                <ThemedText accessibilityRole="alert" style={styles.selectedMessage}>
+                  {preOrderChoice === 'add' ? 'Pre-order selected.' : 'Table-only booking selected.'} Your booking draft is ready for the next step.
+                </ThemedText>
+              ) : null}
             </>
           ) : (
             <>
@@ -171,5 +227,10 @@ const styles = StyleSheet.create({
   button: { minHeight: 56, borderRadius: 14, justifyContent: 'center', alignItems: 'center', paddingHorizontal: Spacing.three },
   secondaryButton: { borderWidth: 1, borderColor: '#7A3E1D', backgroundColor: '#FFFFFF' },
   secondaryButtonText: { color: '#7A3E1D', fontSize: 17, fontWeight: '700' },
+  primaryButton: { backgroundColor: '#7A3E1D' },
+  primaryButtonText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700' },
+  disabledButton: { backgroundColor: '#8A8A8A', borderColor: '#8A8A8A' },
+  eligibilityMessage: { fontSize: 16, lineHeight: 24, color: '#23613B' },
+  cutoffMessage: { fontSize: 16, lineHeight: 24, color: '#8A351F' },
   pressed: { opacity: 0.75 },
 });
