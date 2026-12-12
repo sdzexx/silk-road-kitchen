@@ -71,11 +71,11 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Check bookings remain visible after closing and reopening the app.
 
 ## Phase 11 — Local kitchen handoff demo
-- [ ] Build a local handoff summary from the saved pre-order, with each dish,
+- [x] Build a local handoff summary from the saved pre-order, with each dish,
   quantity, and suggested kitchen start time.
-- [ ] Show the summary in the confirmation flow so the team can review the
+- [x] Show the summary in the confirmation flow so the team can review the
   sequence diagram's kitchen handoff data.
-- [ ] Keep it local to the guest's device; do not present it as delivered to
+- [x] Keep it local to the guest's device; do not present it as delivered to
   restaurant staff.
 
 ## Phase 12 — Cancel a booking
