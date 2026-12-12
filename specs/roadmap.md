@@ -13,10 +13,10 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Check each tab opens its own screen on Android and iPhone layouts.
 
 ## Phase 2 — Home screen
-- [ ] Show Silk Road Kitchen, a bundled restaurant photo, and the stated
+- [x] Show Silk Road Kitchen, a bundled restaurant photo, and the stated
   opening information.
-- [ ] Add clear “Book a table” and “View menu” buttons.
-- [ ] Check each button opens the expected flow or tab.
+- [x] Add clear “Book a table” and “View menu” buttons.
+- [x] Check each button opens the expected flow or tab.
 
 ## Phase 3 — Menu list
 - [ ] Add TypeScript mock menu data with stable IDs, categories, UZS prices,
