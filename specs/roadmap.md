@@ -51,10 +51,10 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Disable pre-ordering and explain the two-hour cutoff when the booking is
   less than two hours away.
 
-## Phase 8 — Pre-order items
-- [ ] Let an eligible guest browse the menu, add dishes, and change quantities.
-- [ ] Show each selected dish, quantity, item subtotal, and the total in UZS.
-- [ ] Allow the guest to continue with no pre-order.
+## Phase 8 - Pre-order items
+- [x] Let an eligible guest browse the menu, add dishes, and change quantities.
+- [x] Show each selected dish, quantity, item subtotal, and the total in UZS.
+- [x] Allow the guest to continue with no pre-order.
 
 ## Phase 9 — Review and confirm
 - [ ] Show the date, time, party size, table, guest contact details, and any
