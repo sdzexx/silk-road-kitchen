@@ -88,7 +88,7 @@ export default function BookingReviewScreen() {
   }
 
   return (
-    <ThemedView style={styles.screen}><SafeAreaView style={styles.safeArea}><ScrollView contentContainerStyle={styles.content}>
+    <ThemedView style={styles.screen}><SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}><ScrollView contentContainerStyle={styles.content}>
       <ThemedText type="title" style={styles.title}>Review your booking</ThemedText>
       <View style={styles.card}>
         <SummaryRow label="Guest" value={params.name ?? ''} /><SummaryRow label="Phone" value={params.phone ?? ''} />

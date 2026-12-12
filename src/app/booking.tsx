@@ -145,9 +145,10 @@ export default function BookingScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
         <ScrollView
           contentContainerStyle={styles.content}
+          keyboardDismissMode="on-drag"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
           <ThemedText type="title" style={styles.title}>Book a table</ThemedText>
@@ -192,7 +193,7 @@ export default function BookingScreen() {
 
           <View style={styles.field}>
             <ThemedText style={styles.label}>Date</ThemedText>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.dateList}>
+            <ScrollView horizontal style={styles.dateScroll} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.dateList}>
               {dates.map((item) => {
                 const key = localDateKey(item);
                 const selected = date === key;
@@ -288,8 +289,9 @@ const styles = StyleSheet.create({
   input: { minHeight: 56, borderWidth: 1, borderColor: '#A8A8A8', borderRadius: 12, paddingHorizontal: Spacing.three, fontSize: 17, color: '#000000', backgroundColor: '#FFFFFF' },
   inputError: { borderColor: '#B42318', borderWidth: 2 },
   error: { fontSize: 15, lineHeight: 21, color: '#B42318' },
-  dateList: { gap: Spacing.two, paddingVertical: Spacing.one },
-  dateChip: { minHeight: 48, paddingHorizontal: Spacing.three, borderRadius: 24, borderWidth: 1, borderColor: '#A8A8A8', justifyContent: 'center', backgroundColor: '#FFFFFF' },
+  dateScroll: { flexGrow: 0, height: 52 },
+  dateList: { flexGrow: 0, alignItems: 'center', gap: Spacing.two, paddingVertical: Spacing.one },
+  dateChip: { height: 44, paddingHorizontal: Spacing.three, borderRadius: 22, borderWidth: 1, borderColor: '#A8A8A8', justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' },
   chipGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   timeChip: { width: 76, minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: '#A8A8A8', justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' },
   partyChip: { width: 52, minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: '#A8A8A8', justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' },

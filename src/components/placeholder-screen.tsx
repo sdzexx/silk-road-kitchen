@@ -12,7 +12,7 @@ type PlaceholderScreenProps = {
 export function PlaceholderScreen({ title }: PlaceholderScreenProps) {
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
         <View style={styles.content}>
           <ThemedText type="subtitle">{title}</ThemedText>
         </View>

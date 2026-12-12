@@ -71,7 +71,7 @@ export default function BookingsScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
           <ThemedText type="title" style={styles.title}>My Bookings</ThemedText>
           {loading ? <ThemedText style={styles.message}>Loading your bookings…</ThemedText> : null}

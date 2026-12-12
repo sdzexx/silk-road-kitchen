@@ -38,7 +38,7 @@ export default function BookingConfirmationScreen() {
   }, [bookingId]);
 
   return (
-    <ThemedView style={styles.screen}><SafeAreaView style={styles.safeArea}><ScrollView contentContainerStyle={styles.content}>
+    <ThemedView style={styles.screen}><SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}><ScrollView contentContainerStyle={styles.content}>
       <ThemedText type="title" style={styles.title}>Booking confirmed</ThemedText>
       {loading ? <ThemedText style={styles.message}>Loading your saved confirmation…</ThemedText> : booking ? <>
         <ThemedText style={styles.message}>Your table is reserved. Keep this confirmation number for your visit.</ThemedText>

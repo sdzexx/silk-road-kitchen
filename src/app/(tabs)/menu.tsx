@@ -12,7 +12,7 @@ const priceFormatter = new Intl.NumberFormat('uz-UZ');
 export default function MenuScreen() {
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
           <ThemedText type="title">Menu</ThemedText>
           <ThemedText style={styles.intro}>

@@ -11,7 +11,7 @@ export default function HomeScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <ThemedText style={styles.eyebrow}>WELCOME TO</ThemedText>
           <ThemedText type="title" style={styles.title}>Silk Road Kitchen</ThemedText>

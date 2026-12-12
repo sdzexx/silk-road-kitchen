@@ -143,7 +143,7 @@ export default function BookingNextStepScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'right', 'bottom', 'left']} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
           {!validDraft ? (
             <>
