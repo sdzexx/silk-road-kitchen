@@ -30,9 +30,9 @@ messages in `docs/uml/UML class, sequence diagrams.jpg`.
 - [x] Return to the menu without losing the selected tab.
 
 ## Phase 5 — Booking details
-- [ ] Add a booking form for guest name, phone, date, time, and party size.
-- [ ] Use large, readable form controls and clear required-field messages.
-- [ ] Check the guest can proceed only when the details are valid.
+- [x] Add a booking form for guest name, phone, date, time, and party size.
+- [x] Use large, readable form controls and clear required-field messages.
+- [x] Check the guest can proceed only when the details are valid.
 
 ## Phase 6 — Table availability
 - [ ] Add TypeScript mock table data with IDs, table numbers, and seat counts.
